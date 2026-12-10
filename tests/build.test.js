@@ -19,9 +19,28 @@ test('构建图分离首屏和人工、复盘，单包控制组使用同一代�
     assert.ok(single.chunks[0].modules.includes(filename));
     assert.equal(initial.some(row => row.modules.includes(filename)),false);
   }
+  // 交班面板与班次复盘详情只在打开对应操作时才成块加载
+  for (const filename of ['customer/handoff-panel.js','customer/shift-review.js']) {
+    assert.ok(split.chunks.some(row => row.modules.includes(filename)));
+    assert.ok(single.chunks[0].modules.includes(filename));
+    assert.equal(initial.some(row => row.modules.includes(filename)),false);
+  }
   assert.equal(single.chunks.length,1);
   assert.ok(split.initial.raw < single.initial.raw*.72);
   assert.ok(split.initial.brotli < single.initial.brotli*.72);
+  // 初始入口脚本正文不得超过 18 KiB；综合席冷开图（入口+坐席主块）同样不超过
+  const LIMIT=18*1024;
+  assert.ok(split.initial.raw <= LIMIT,'入口初始脚本 '+split.initial.raw+' 字节超过 18 KiB');
+  const files=new Map(split.chunks.map(row => [row.file,row]));
+  const seatChunk=split.chunks.find(row => row.modules.includes('customer/seat.js'));
+  const graph=new Set();
+  (function visit(file) {
+    if (graph.has(file)) return;
+    graph.add(file);
+    for (const dep of files.get(file).dependencies) visit(dep);
+  })(seatChunk.file);
+  const seatColdRaw=[...graph].reduce((sum,file) => sum+files.get(file).raw,0);
+  assert.ok(seatColdRaw <= LIMIT,'综合席冷开脚本正文 '+seatColdRaw+' 字节超过 18 KiB');
   for (const manifest of [split,single]) {
     const folder=join(root,manifest.mode);
     const index=await readFile(join(folder,'index.html'),'utf8');

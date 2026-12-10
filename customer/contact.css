@@ -36,3 +36,25 @@ caption { text-align:left; padding:.4rem .55rem; font-weight:700; }
 .latest { border-left:.25rem solid #88a7c6; padding:.6rem; }
 canvas { display:block; width:100%; height:auto; background:#f5f8fc; }
 [hidden] { display:none; }
+.shift-badge { display:inline-block; margin-bottom:.5rem; padding:.32rem .7rem; border-radius:999px;
+  background:#e8eff8; border:1px solid #8eadd0; color:#233d60; font-weight:700; }
+.shift-chain { display:flex; flex-wrap:wrap; gap:.4rem; margin:.2rem 0 .6rem; }
+.shift-chip { padding:.2rem .6rem; border-radius:.4rem; background:#eef2f7; border:1px solid #c8d5e4;
+  color:#435874; font-size:.92rem; }
+.shift-chip.current { background:#2f527d; border-color:#2f527d; color:#fff; }
+.handoff-boundary,.shift-note,.handoff-received-line,.handoff-hint { padding:.55rem .7rem;
+  border-left:.23rem solid #3d7285; background:#e6eff1; border-radius:.2rem; }
+.handoff-boundary { border-left-color:#8a5a17; background:#fdf3e2; color:#5f3c12; }
+.handoff-received-line { margin:.4rem 0; }
+.handoff-slot { margin-top:.6rem; }
+.handoff-slot h3 { margin-top:.2rem; }
+.handoff-received { margin-top:.9rem; padding-top:.7rem; border-top:1px dashed #c8d5e4; }
+.shift-detail { margin-top:1rem; }
+.shift-detail h3 { margin-top:.8rem; }
+@media (max-width:480px) {
+  .frame { width:calc(100% - 1.2rem); }
+  main { padding-block:1rem; }
+  .shift-badge { font-size:.95rem; }
+  table { font-size:.9rem; }
+  th,td { min-width:4rem; padding:.36rem .45rem; }
+}

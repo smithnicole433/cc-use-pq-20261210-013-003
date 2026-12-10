@@ -1,0 +1,195 @@
+{
+  "budget": {
+    "entryRaw": 10765,
+    "limit": 18432
+  },
+  "coldComparison": {
+    "before": {
+      "title": "班界前低速手机冷开综合席",
+      "elapsedMs": 524,
+      "readyAtMs": 520,
+      "cls": 0,
+      "overflow": false,
+      "longTasks": [],
+      "scripts": {
+        "requests": 2,
+        "body": 17644,
+        "wire": 18244,
+        "paths": [
+          "/js/contact-5c1baf72.js",
+          "/js/seat-fc4766fe.js"
+        ]
+      },
+      "data": {
+        "requests": 1,
+        "body": 945,
+        "paths": [
+          "/api/seat"
+        ]
+      },
+      "otherBody": 3722
+    },
+    "after": {
+      "title": "班界后低速手机冷开综合席",
+      "elapsedMs": 600,
+      "readyAtMs": 593,
+      "cls": 0,
+      "overflow": false,
+      "longTasks": [],
+      "scripts": {
+        "requests": 2,
+        "body": 17644,
+        "wire": 18244,
+        "paths": [
+          "/js/contact-5c1baf72.js",
+          "/js/seat-fc4766fe.js"
+        ]
+      },
+      "data": {
+        "requests": 1,
+        "body": 1651,
+        "paths": [
+          "/api/seat"
+        ]
+      },
+      "otherBody": 3722
+    },
+    "delta": {
+      "elapsedMs": 76,
+      "readyAtMs": 73,
+      "scriptsBody": 0,
+      "dataBody": 706,
+      "cls": 0
+    }
+  },
+  "uiFlow": {
+    "phoneSteps": [
+      {
+        "title": "手机冷开综合席",
+        "elapsedMs": 524,
+        "cls": 0,
+        "overflow": false
+      },
+      {
+        "title": "点开交班面板并发起交班",
+        "elapsedMs": 548,
+        "cls": 0,
+        "overflow": false
+      },
+      {
+        "title": "填写说明并确认交接（班界 18 分钟）",
+        "elapsedMs": 366,
+        "cls": 0,
+        "overflow": false
+      },
+      {
+        "title": "新班接续半谈咨询 B 并记录答复",
+        "elapsedMs": 365,
+        "cls": 0,
+        "overflow": false
+      },
+      {
+        "title": "新班办结 B",
+        "elapsedMs": 349,
+        "cls": 0,
+        "overflow": false
+      },
+      {
+        "title": "新班领取队首 A 并办结",
+        "elapsedMs": 1049,
+        "cls": 0,
+        "overflow": false
+      }
+    ],
+    "handoffChunkLoadedOnClick": [
+      "/js/handoff-panel-84324bca.js"
+    ]
+  },
+  "attribution": {
+    "B": {
+      "claimedShiftNo": 1,
+      "resolvedShiftNo": 2
+    },
+    "A": {
+      "claimedShiftNo": 2,
+      "firstWait": 5
+    },
+    "G1": [
+      {
+        "id": "G1-S1",
+        "status": "closed",
+        "started": [
+          "R00001"
+        ],
+        "inherited": [],
+        "continued": [],
+        "resolved": []
+      },
+      {
+        "id": "G1-S2",
+        "status": "open",
+        "started": [
+          "R00002"
+        ],
+        "inherited": [
+          "R00001"
+        ],
+        "continued": [
+          "R00001"
+        ],
+        "resolved": [
+          "R00001",
+          "R00002"
+        ]
+      }
+    ],
+    "s1EvidenceActions": [
+      "claim",
+      "reply",
+      "reply",
+      "handoffBegin",
+      "handoffConfirm"
+    ]
+  },
+  "reportLazy": [
+    {
+      "title": "复盘首页只显示摘要",
+      "scripts": [],
+      "data": [
+        "/api/supervision"
+      ]
+    },
+    {
+      "title": "打开班次交接与归因看板",
+      "scripts": [
+        "/js/shift-review-10ce4ff9.js"
+      ],
+      "data": [
+        "/api/shifts"
+      ]
+    },
+    {
+      "title": "查看第 1 班原据",
+      "scripts": [],
+      "data": [
+        "/api/events"
+      ]
+    },
+    {
+      "title": "查看交接单 H0001 原据详情",
+      "scripts": [],
+      "data": [
+        "/api/handover"
+      ]
+    }
+  ],
+  "singleSmoke": {
+    "ok": true,
+    "faults": []
+  },
+  "staleRoster": {
+    "rejected": true,
+    "autoRefreshedRevision": 12,
+    "faults": []
+  }
+}

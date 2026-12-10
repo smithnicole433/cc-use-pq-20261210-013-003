@@ -2,7 +2,7 @@ import { button,make,minute,select,field,stateText,table } from './ui.js';
 import { get,qs } from './http-client.js';
 
 const labels={ general:'综合受理',payment:'账务与资料' };
-const phases={ self:'自助中',queued:'等待中',active:'人工中',resolved:'已办结',left:'已离队' };
+const phases={ self:'自助中',queued:'等待中',active:'人工中',resolved:'已办结',left:'已离队',handover:'交接边界' };
 function rows(list) {
   return table('冻结后的查证范围',['版次','服务号','发生时点','队列','动作','状态','坐席'],
     list.map(row => [row.seq,row.id,minute(row.minute),labels[row.lane],row.label,phases[row.phase],row.seat]));

@@ -57,15 +57,29 @@ async function supervisor(main,signal) {
       if (!signal.aborted) events.replaceChildren(stateText(error.message,true));
     } finally { docket.disabled=false; }
   });
+  const shifts=button('查看班次交接与归因');
+  const shiftArea=make('div');
+  shifts.addEventListener('click',async () => {
+    shifts.disabled=true;
+    try {
+      const review=await import('./shift-review.js');
+      if (!signal.aborted) await review.openShiftReview(shiftArea,data.revision,signal);
+      shifts.hidden=true;
+    } catch (error) {
+      if (!signal.aborted) shiftArea.replaceChildren(stateText(error.message,true));
+    } finally { shifts.disabled=false; }
+  });
   main.replaceChildren(make('h1',{},'班次复盘'),make('p',{},'第 '+data.revision+' 版 · '+minute(data.minute)),
-    numbers(data),panel(laneTable(data)),panel(make('h2',{},'按号查证'),seek()),panel(unfold,timeLine),panel(waits,waitPanel),panel(docket,events));
+    numbers(data),panel(laneTable(data)),panel(make('h2',{},'按号查证'),seek()),
+    panel(unfold,timeLine),panel(waits,waitPanel),panel(docket,events),panel(shifts,shiftArea));
 }
 async function detail(main,signal) {
   const id=new URLSearchParams(location.search).get('id');
   const evidence=await get('archive?'+qs({ id }),signal);
   if (signal.aborted) return;
-  const journal=table('服务办理事件',['版次','发生时点','动作','岗位'],
-    evidence.trail.map(row => [row.seq,minute(row.minute),row.label,row.seat]));
+  const journal=table('服务办理事件',['版次','发生时点','动作','岗位','班次'],
+    evidence.trail.map(row => [row.seq,minute(row.minute),row.label,row.seat,
+      row.shiftNo ? '第 '+row.shiftNo+' 班' : '—']));
   const show=button('查阅咨询上下文');
   const transcripts=make('div');
   show.addEventListener('click',async () => {
@@ -81,7 +95,12 @@ async function detail(main,signal) {
   });
   main.replaceChildren(make('h1',{},evidence.id+' · 受理凭据'),panel(make('p',{},evidence.title+' · '+evidence.status),
     stats([['开始',minute(evidence.created)],['入队',minute(evidence.queued)],['首次人工',minute(evidence.claimed)],
-      ['首次等待',evidence.firstWait],['办结',minute(evidence.closed)]]),
+      ['首次人工班次',evidence.claimedShiftNo ? '第 '+evidence.claimedShiftNo+' 班':'—'],
+      ['首次等待',evidence.firstWait],['办结',minute(evidence.closed)],
+      ['办结班次',evidence.resolvedShiftNo ? '第 '+evidence.resolvedShiftNo+' 班':'—']]),
+    evidence.handover ? make('p',{ class:'handover-boundary' },
+      '跨班交接：'+evidence.handover.handover+' 于第 '+evidence.handover.at+' 分钟由 '+evidence.handover.from
+      +' 交至 '+evidence.handover.to+'。') : null,
     evidence.reason && make('p',{},evidence.reason),evidence.result && make('p',{},evidence.result)),
     panel(journal),panel(show,transcripts),link('返回班次复盘','/report'));
 }

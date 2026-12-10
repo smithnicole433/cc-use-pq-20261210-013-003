@@ -7,6 +7,7 @@ import { menu } from '../intake/service.js';
 import { openLedger } from './ledger.js';
 import { archive,customer,desk,pageFrom,supervision } from './projections.js';
 import { exportPulse,pulse } from './review.js';
+import { handoverDetail,shiftBoard,shiftPage } from './shifts.js';
 import { transcript } from './transcript.js';
 import { waitMarks } from './wait-marks.js';
 import { Refusal,requireWhen } from './rules.js';
@@ -57,6 +58,10 @@ function projection(store,req,res,path,params) {
   }
   if (path === '/api/seat') return send(res,desk(state,id));
   if (path === '/api/supervision') return send(res,supervision(state));
+  if (path === '/api/shifts' || path === '/api/shift-board' || path === '/api/shift-review') {
+    return send(res,shiftBoard(state));
+  }
+  if (path === '/api/handover' || path === '/api/handoff') return send(res,handoverDetail(state,id));
   if (path === '/api/archive') return send(res,archive(state,id));
   const version=readNumber(params,'version');
   if (path === '/api/customer-notes' || path === '/api/archive-notes') {
@@ -64,8 +69,12 @@ function projection(store,req,res,path,params) {
     return send(res,transcript(state,id,{ proof,version,after:readNumber(params,'after'),size:readNumber(params,'size') }));
   }
   if (path === '/api/wait-marks') return send(res,waitMarks(state,{ version }));
-  if (path === '/api/events') return send(res,pageFrom(state,{ id,version,after:readNumber(params,'after'),
-    size:readNumber(params,'size') }));
+  if (path === '/api/events') {
+    const shift=params.get('shift');
+    if (shift) return send(res,shiftPage(state,{ shift,version,after:readNumber(params,'after'),size:readNumber(params,'size') }));
+    return send(res,pageFrom(state,{ id,version,after:readNumber(params,'after'),
+      size:readNumber(params,'size') }));
+  }
   if (path === '/api/pulse' || path === '/api/shift.csv') {
     const data=pulse(state,{ version,lane:params.get('lane'),from:readNumber(params,'from'),
       until:readNumber(params,'until') });

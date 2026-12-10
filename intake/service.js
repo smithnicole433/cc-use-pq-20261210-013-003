@@ -24,6 +24,10 @@ export const phases = {
 export const events = {
   start:'开始咨询', retry:'补充自助', request:'转人工', closeSelf:'自助办结',
   abandon:'离开队列', claim:'人工接待', reply:'坐席记录', resolve:'人工办结',
+  handoffBegin:'发起交班', handoffConfirm:'确认交接', handoffCancel:'取消交班',
+  handoverBegin:'发起交班', handoverStart:'发起交班', shiftBegin:'发起交班',
+  handoverConfirm:'确认交接', confirmHandover:'确认交接', shiftConfirm:'确认交接', shiftClose:'确认交接',
+  handoverCancel:'取消交班', cancelHandover:'取消交班',
 };
 
 export function menu() {
