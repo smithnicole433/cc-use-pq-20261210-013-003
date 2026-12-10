@@ -1,0 +1,38 @@
+:root { font-family:system-ui,sans-serif; line-height:1.55; background:#f1f4f8; color:#223247; }
+* { box-sizing:border-box; }
+body { margin:0; }
+.frame { width:calc(100% - 2rem); max-width:1050px; margin-inline:auto; }
+header { background:#233d60; border-bottom:4px solid #8eadd0; }
+#navigation,nav { display:flex; align-items:center; flex-wrap:wrap; gap:1rem; }
+#navigation { padding-block:1rem; }
+header a { color:white; text-decoration:none; }
+header a:focus-visible,header a:hover { text-decoration:underline; }
+main { min-height:74vh; padding-block:1.6rem; }
+footer { color:#435874; margin-bottom:1rem; }
+h1,h2,h3,p { margin:0 0 .57rem; overflow-wrap:anywhere; }
+h1 { font-size:clamp(1.8rem,5vw,2.7rem); }
+h2 { font-size:1.28rem; }
+h3 { font-size:1.13rem; }
+a { color:#24558c; text-underline-offset:.2em; }
+.panel { margin-block:.85rem; padding:clamp(.85rem,2vw,1.3rem); background:#fff; border:1px solid #c8d5e4; border-radius:.55rem; }
+.fields,.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); gap:.6rem; }
+.stats { margin:.8rem 0; }
+.stats div { padding:.55rem; background:#e8eff8; border-radius:.42rem; }
+dt { color:#435878; font-size:.9rem; }
+dd { margin:0; font-weight:700; }
+label { display:grid; gap:.23rem; margin-bottom:.55rem; font-weight:650; }
+input,select,textarea { font:inherit; width:100%; min-width:0; border:1px solid #849cb8; border-radius:.34rem; padding:.47rem .58rem; }
+button { color:white; background:#2f527d; border:1px solid #2f527d; border-radius:.36rem; font:inherit; font-weight:650; padding:.47rem .78rem; cursor:pointer; }
+button:disabled { opacity:.55; cursor:wait; }
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin:.75rem 0; }
+:is(button,input,select,a,[tabindex]):focus-visible { outline:3px solid #af5d0f; outline-offset:2px; }
+.error,.feedback { padding:.55rem; border-left:.23rem solid #3d7285; background:#e6eff1; }
+.error { border-color:#aa641e; background:#fff0d5; color:#683c16; }
+.overflow { width:100%; overflow:auto; border:1px solid #d5e1ee; }
+table { width:100%; border-collapse:collapse; text-align:left; }
+th,td { border-bottom:1px solid #d3e1ef; min-width:5rem; padding:.41rem .58rem; }
+th { background:#eaf0f7; white-space:nowrap; }
+caption { text-align:left; padding:.4rem .55rem; font-weight:700; }
+.latest { border-left:.25rem solid #88a7c6; padding:.6rem; }
+canvas { display:block; width:100%; height:auto; background:#f5f8fc; }
+[hidden] { display:none; }

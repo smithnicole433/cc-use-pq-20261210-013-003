@@ -1,0 +1,14 @@
+{
+  "name": "civic-contact-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": "22.23.4"},
+  "scripts": {
+    "start": "node handoff/http.js",
+    "test": "node --test tests/*.test.js",
+    "build": "node lab/build.js",
+    "acceptance": "node lab/acceptance.js"
+  },
+  "dependencies": {"rollup": "3.29.5", "playwright-core": "1.56.0"}
+}
